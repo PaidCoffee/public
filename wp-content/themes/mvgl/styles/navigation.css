@@ -1,0 +1,49 @@
+/* Navigation bar */
+
+/* Container */
+
+.site-header {
+    display: flex;
+    padding: 20px 30px;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+/* Site logo */
+
+.site-branding {
+    width: 100px;
+    height: auto;
+}
+
+/* Space between the nav links */
+
+.nav-menu {
+    gap: 15px;
+}
+
+/* Navigation items styling */
+
+.nav-menu li a {
+    text-decoration: none;
+    color: black;
+    font-size: 1.25rem;
+    position: relative;
+}
+
+/* Hover animations */
+
+.nav-menu li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    bottom: -2px;
+    left: 0;
+    height: 2px;
+    background-color: black;
+    transition: width 0.2s ease-in; 
+}
+
+.nav-menu li a:hover::after {
+    width: 100%;
+}
