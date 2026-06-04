@@ -141,7 +141,11 @@ function mvgl_scripts() {
 	wp_enqueue_style( 'mvgl-style', get_stylesheet_uri(), array(), _S_VERSION );
 	wp_style_add_data( 'mvgl-style', 'rtl', 'replace' );
 
-	wp_enqueue_style( 'mvgl-custom', get_template_directory_uri() . '/styles/navigation.css', array(), _S_VERSION );
+	/* global stylesheet */
+	wp_enqueue_style( 'mvgl-global', get_template_directory_uri() . '/styles/global.css', array(), _S_VERSION );
+
+	/* navigation bar stylesheet */
+	wp_enqueue_style( 'mvgl-navigation', get_template_directory_uri() . '/styles/navigation.css', array(), _S_VERSION );
 
 	wp_enqueue_script( 'mvgl-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
 
@@ -177,4 +181,14 @@ require get_template_directory() . '/inc/customizer.php';
 if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
+
+function my_theme_enqueue_google_fonts() {
+    wp_enqueue_style(
+        'google-fonts',
+        'https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet',
+        array(),
+        null
+    );
+}
+add_action( 'wp_enqueue_scripts', 'my_theme_enqueue_google_fonts' );
 

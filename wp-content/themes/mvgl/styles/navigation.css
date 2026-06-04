@@ -5,8 +5,8 @@
 .site-header {
     display: flex;
     padding: 20px 30px;
-    justify-content: space-between;
     align-items: flex-end;
+    position: relative;
 }
 
 /* Site logo */
@@ -14,6 +14,13 @@
 .site-branding {
     width: 100px;
     height: auto;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.main-navigation {
+    margin-left: auto; /* pushes nav to the right */
 }
 
 /* Space between the nav links */
@@ -26,9 +33,12 @@
 
 .nav-menu li a {
     text-decoration: none;
-    color: black;
+    color: #f0f0f0;
     font-size: 1.25rem;
     position: relative;
+    font-family: "UnifrakturCook", cursive;
+    font-weight: 700;
+    font-style: normal;
 }
 
 /* Hover animations */
@@ -39,8 +49,8 @@
     width: 0;
     bottom: -2px;
     left: 0;
-    height: 2px;
-    background-color: black;
+    height: 1px;
+    background-color: rgb(255, 255, 255);
     transition: width 0.2s ease-in; 
 }
 
